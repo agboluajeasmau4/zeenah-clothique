@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeenah Clothique - Checkout</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARi-E7nXPEeFx4ljftn11Fa8NY97gDbFM",
+      authDomain: "zeenah-clothique.firebaseapp.com",
+      projectId: "zeenah-clothique",
+      storageBucket: "zeenah-clothique.firebasestorage.app",
+      messagingSenderId: "599760242095",
+      appId: "1:599760242095:web:3893c9bd8b2c2afea21b5a",
+      measurementId: "G-NWE9CSD31M"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      emailjs.init("WhwCduKHElAabOPhx");
+
+      const form = document.getElementById('checkoutForm');
+      const codMessage = document.getElementById('codMessage');
+      const countdown = document.getElementById('countdown');
+      const callBtn = document.getElementById('call-again-btn');
+      const receipt = document.getElementById('receiptContainer');
+      const cartData = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+      const summary = document.getElementById('cartSummary');
+      let subtotal = 0;
+      cartData.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+        const div = document.createElement('div');
+        div.innerHTML = `✔ ${item.name} (${item.size}, ${item.color}) x ${item.quantity} = ₦${itemTotal}`;
+        summary.appendChild(div);
+      });
+
+      const tax = subtotal * 0.045;
+      let delivery = 0;
+      if (subtotal < 5000) delivery = 3000;
+      else if (subtotal <= 10000) delivery = Math.floor(Math.random() * (5000 - 4500 + 1)) + 4500;
+      else if (subtotal <= 30000) delivery = Math.floor(Math.random() * (8000 - 5000 + 1)) + 5000;
+      else delivery = Math.floor(Math.random() * (10000 - 8000 + 1)) + 8000;
+
+      const total = subtotal + tax + delivery;
+
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('tax').textContent = tax.toFixed(2);
+      document.getElementById('delivery').textContent = delivery.toFixed(2);
+      document.getElementById('total').textContent = total.toFixed(2);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = form.name.value;
+        const phone = form.phone.value;
+        const address = form.address.value;
+        const email = form.email.value;
+        const payment = form.payment.value;
+
+        const order = {
+          customer: { name, phone, address, email, payment },
+          items: cartData,
+          subtotal,
+          tax,
+          delivery,
+          total,
+          timestamp: serverTimestamp()
+        };
+
+        const messageHTML = cartData.map(item => {
+          return `<div style="margin-bottom: 10px;">
+            <p><strong>${item.name}</strong> - ${item.size} - ${item.color} - Qty: ${item.quantity} - ₦${item.price * item.quantity}</p>
+            <img src="${item.image}" width="100" style="border-radius: 5px;" />
+          </div>`;
+        }).join('');
+
+        const emailMessage = {
+          from_name: name,
+          phone: phone,
+          address: address,
+          reply_to: email,
+          payment: payment,
+          total: total.toFixed(2),
+          message: messageHTML
+        };
+
+        try {
+          await addDoc(collection(db, 'orders'), order);
+          emailjs.send("service_9xq2z2j", "template_8ojzxlm", emailMessage);
+          localStorage.removeItem('cartItems');
+          localStorage.setItem('cartCount', '0');
+          form.reset();
+          form.style.display = 'none';
+
+          if (payment === 'Cash on Delivery') {
+            codMessage.classList.remove('hidden');
+            startCountdown(name, phone, address);
+          } else {
+            receipt.innerHTML = `
+              <h3>Bank Transfer Info</h3>
+              <p>Transfer ₦${total.toFixed(2)} to:</p>
+              <p><strong>Bank:</strong> XYZ Bank</p>
+              <p><strong>Account Name:</strong> Zeenah Clothique</p>
+              <p><strong>Account Number:</strong> 1234567890</p>
+              <button onclick="window.print()">🖨️ Print Receipt</button>
+            `;
+            receipt.classList.remove('hidden');
+          }
+        } catch (error) {
+          alert('❌ Failed to place order: ' + error.message);
+        }
+      });
+
+      function startCountdown(name, phone, address) {
+        let timeLeft = 300;
+        const interval = setInterval(() => {
+          const mins = Math.floor(timeLeft / 60);
+          const secs = timeLeft % 60;
+          countdown.textContent = `⏳ Time remaining: ${mins}m ${secs}s`;
+          timeLeft--;
+          if (timeLeft < 0) {
+            clearInterval(interval);
+            countdown.textContent = "";
+            callBtn.classList.remove('hidden');
+          }
+        }, 1000);
+
+        callBtn.onclick = () => {
+          const emailMessage = {
+            from_name: name,
+            phone: phone,
+            address: address,
+            reply_to: '',
+            payment: 'COD Call Back',
+            total: 0,
+            message: `Customer requested a call back.`
+          };
+          emailjs.send("service_9xq2z2j", "template_8ojzxlm", emailMessage);
+          alert('✅ Call request sent.');
+        };
+      }
+    });
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; margin: 0; padding: 0; }
+    .container { max-width: 700px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2, h3 { margin-top: 0; }
+    label { display: block; margin-top: 1rem; font-weight: bold; }
+    input, textarea, select { width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid #ccc; border-radius: 5px; }
+    .summary { background: #f8f8f8; padding: 1rem; border-radius: 5px; margin-top: 1rem; }
+    button { background: #111; color: #fff; padding: 0.8rem 1.5rem; margin-top: 1rem; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #333; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+      <label>Phone Number</label>
+      <input type="tel" name="phone" required>
+      <label>Delivery Address</label>
+      <textarea name="address" required></textarea>
+      <label>Email (optional)</label>
+      <input type="email" name="email">
+      <label>Payment Method</label>
+      <select name="payment" required>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+      <div class="summary">
+        <h3>Order Summary</h3>
+        <div id="cartSummary"></div>
+        <div>Subtotal: ₦<span id="subtotal">0</span></div>
+        <div>Tax: ₦<span id="tax">0</span></div>
+        <div>Delivery Fee: ₦<span id="delivery">0</span></div>
+        <div><strong>Total: ₦<span id="total">0</span></strong></div>
+      </div>
+      <button type="submit">Submit Order</button>
+    </form>
+
+    <div id="codMessage" class="hidden">
+      <p>✅ Your order has been submitted. Expect a call in 5 minutes.</p>
+      <p id="countdown"></p>
+      <button id="call-again-btn" class="hidden">📞 Request Call Again</button>
+    </div>
+
+    <div id="receiptContainer" class="hidden"></div>
+  </div>
+</body>
+</html>

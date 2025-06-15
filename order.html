@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order - Zeenah Clothique</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f5f5;
+}
+header {
+  background-color: #111;
+  color: #fff;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header h1 {
+  font-size: 1.5rem;
+}
+.cart {
+  position: relative;
+  cursor: pointer;
+}
+.cart a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+}
+.cart span {
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 0.2rem 0.5rem;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 0.8rem;
+}
+#searchInput {
+  display: block;
+  margin: 1rem auto;
+  padding: 0.5rem;
+  width: 90%;
+  max-width: 500px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.product-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.product-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.selectors {
+  margin-top: 1rem;
+}
+.selectors label {
+  display: block;
+  margin: 0.5rem 0 0.2rem;
+}
+.selectors select, .selectors input {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.price {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  color: #444;
+}
+.add-to-cart {
+  background-color: #111;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.rating {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  color: #f39c12;
+  display: flex;
+  align-items: center;
+}
+.rating span {
+  margin-left: 0.5rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Zeenah Clothique</h1>
+  <div class="cart">
+    <a href="cart.html">🛒 <span id="cart-count">0</span></a>
+  </div>
+</header><input type="text" id="searchInput" placeholder="Search for hijabs...">
+
+
+
+    <!--hijab section-->
+      <!--hijab product1-->
+    <div class="product-container product-card">
+      <h4>Hijab</h4>
+      <div class="product-image">
+        <img src="hijab-product-1.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="hijab-product-1.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="5000">Small</option>
+          <option value="7000">Medium</option>
+          <option value="10000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">5000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+     <!-- Abaya product1-->
+     <div class="product-container product-card">
+      <h4> Abaya Wears</h4>
+      <div class="product-image">
+        <img src="abaya-product1.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="abaya-product1.jpg">Blue</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="65000">Small</option>
+          <option value="65000">Medium</option>
+          <option value="70000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">65000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <!-- ladies-->
+     <!--ladies product1-->
+    <div class="product-container product-card">
+      <h4>Top and trousers</h4>
+      <div class="product-image">
+        <img src="Ladies-product1.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="Ladies-product1.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="25000">Small</option>
+          <option value="25000">Medium</option>
+          <option value="30000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">25000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- ladies product2-->
+     
+    <div class="product-container product-card">
+      <h4>Top And skirts</h4>
+      <div class="product-image">
+        <img src="Ladies-product2.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="Ladies-product2.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="20000">Small</option>
+          <option value="20000">Medium</option>
+          <option value="25000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">20000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <!-- abaya section-->
+     
+    <!-- Abaya product2-->  
+    <div class="product-container product-card">
+      <h4> Abaya Wears</h4>
+      <div class="product-image">
+        <img src="abaya-product2.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="abaya-product2.jpg">pink</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="70000">Small</option>
+          <option value="70000">Medium</option>
+          <option value="80000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">70000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!--ladies product1-->
+    <div class="product-container product-card">
+      <h4>Top and trousers</h4>
+      <div class="product-image">
+        <img src="Ladies-product1.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="Ladies-product1.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="25000">Small</option>
+          <option value="25000">Medium</option>
+          <option value="30000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">25000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- Abaya product3-->
+    <div class="product-container product-card">
+      <h4> Abaya Wears</h4>
+      <div class="product-image">
+        <img src="abaya-product3.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="abaya-product3.jpg">Peach</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="70000">Small</option>
+          <option value="75000">Medium</option>
+          <option value="80000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">70000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!--Elegant product3-->
+    <div class="product-container product-card">
+      <h4> Elegant Ladies Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product3.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product3.jpg">Wine</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="50000">Small</option>
+          <option value="50000">Medium</option>
+          <option value="65000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">50000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- Abaya product4-->
+    <div class="product-container product-card">
+      <h4> Abaya Wears</h4>
+      <div class="product-image">
+        <img src="abaya-product4.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="abaya-product4.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="65000">Small</option>
+          <option value="65000">Medium</option>
+          <option value="70000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">65000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    
+    <!--Muslim Ladies product6-->
+    <div class="product-container product-card">
+      <h4> Muslim Ladies Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product6.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product16.jpg">Green</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="50000">Small</option>
+          <option value="50000">Medium</option>
+          <option value="60000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">50000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- Abaya product6-->
+    <div class="product-container product-card">
+      <h4> Abaya Wears</h4>
+      <div class="product-image">
+        <img src="abaya-product6.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="abaya-product6.jpg">Purple</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="65000">Small</option>
+          <option value="65000">Medium</option>
+          <option value="70000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">65000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+
+<!--Elegant wears-->
+    <!-- Abaya product5-->
+    <div class="product-container product-card">
+  <h4> Abaya Wears</h4>
+  <div class="product-image">
+    <img src="abaya-product5.jpg" alt="Product Image">
+  </div>
+  <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+  <div class="selectors">
+    <label>Color</label>
+    <select class="color">
+      <option value="abaya-product5.jpg">peach</option>
+      
+    </select>
+    <label>Size</label>
+    <select class="size">
+      <option value="70000">Small</option>
+      <option value="75000">Medium</option>
+      <option value="80000">Large</option>
+    </select>
+    <label>Quantity</label>
+    <input type="number" class="quantity" value="1" min="1">
+  </div>
+  <div class="price">₦ <span class="price-display">70000</span></div>
+  <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- Muslim product1-->
+    <div class="product-container product-card">
+      <h4> Muslim Ladies Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product1.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product1.jpg">Brown</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="45000">Small</option>
+          <option value="45000">Medium</option>
+          <option value="50000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">45000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!--Elegant product2-->
+    <div class="product-container product-card">
+      <h4> Elegant Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product2.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product2.jpg">Orange</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="45000">Small</option>
+          <option value="50000">Medium</option>
+          <option value="55000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">45000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    
+    <!-- Elegant product4-->
+    <div class="product-container product-card">
+      <h4> Elegant Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product4.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product4.jpg">Green</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="60000">Small</option>
+          <option value="60000">Medium</option>
+          <option value="75000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">45000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <!-- Elegant product5-->
+    <div class="product-container product-card">
+      <h4> Elegant Wears</h4>
+      <div class="product-image">
+        <img src="elegant-product5.jpg" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product5.jpg">purple</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="75000">Small</option>
+          <option value="75000">Medium</option>
+          <option value="80000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">75000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+ <!--men wears--> 
+        <!-- men wears-->
+    <div class="product-container product-card">
+      <h4>Louis Vuiton </h4>
+      <div class="product-image">
+        <img src="men-product4.png" alt="Product Image">
+      </div>
+      <div class="rating">★★★★☆ <span>(4.7 / 5 based on 35 reviews)</span></div>
+      <div class="selectors">
+        <label>Color</label>
+        <select class="color">
+          <option value="elegant-product5.jpg">Black and gold</option>
+          
+        </select>
+        <label>Size</label>
+        <select class="size">
+          <option value="75000">Small</option>
+          <option value="75000">Medium</option>
+          <option value="80000">Large</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" class="quantity" value="1" min="1">
+      </div>
+      <div class="price">₦ <span class="price-display">45000</span></div>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+      <!---->
+<script>
+let cart = parseInt(localStorage.getItem('cartCount')) || 0;
+document.getElementById('cart-count').textContent = cart;
+
+// Add to cart handler
+const addButtons = document.querySelectorAll('.add-to-cart');
+addButtons.forEach(button => {
+  button.addEventListener('click', function () {
+    const card = button.closest('.product-card');
+    const name = card.querySelector('h4').textContent;
+    const color = card.querySelector('.color');
+    const size = card.querySelector('.size');
+    const quantity = parseInt(card.querySelector('.quantity').value);
+    const image = color.value;
+    const price = parseInt(size.value);
+
+    const item = {
+      name,
+      color: color.options[color.selectedIndex].text,
+      size: size.options[size.selectedIndex].text,
+      price,
+      quantity,
+      image
+    };
+
+    let items = JSON.parse(localStorage.getItem("cartItems")) || [];
+    items.push(item);
+    localStorage.setItem("cartItems", JSON.stringify(items));
+
+    cart += quantity;
+    localStorage.setItem('cartCount', cart);
+    document.getElementById('cart-count').textContent = cart;
+
+    alert("Added to cart!");
+  });
+});
+
+// Update price on size change
+const sizeSelects = document.querySelectorAll('.size');
+sizeSelects.forEach(select => {
+  select.addEventListener('change', function () {
+    const card = select.closest('.product-card');
+    const display = card.querySelector('.price-display');
+    display.textContent = select.value;
+  });
+});
+
+// Search functionality
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function () {
+  const keyword = this.value.toLowerCase();
+  document.querySelectorAll('.product-card').forEach(card => {
+    const name = card.querySelector('h4').textContent.toLowerCase();
+    card.style.display = name.includes(keyword) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

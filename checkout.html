@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeenah Clothique - Checkout</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background-color: #111;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+    h2 {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+    .summary {
+      background: #f1f1f1;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .summary div {
+      margin: 0.5rem 0;
+    }
+    .payment-section {
+      margin-top: 2rem;
+    }
+    .bank-details, #receipt-upload {
+      display: none;
+    }
+    .btn {
+      background-color: #111;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    #countdown, #call-again-btn { text-align: center; margin-top: 1rem; }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">Zeenah Clothique</a>
+    <a href="cart.html">← Back to Cart</a>
+  </header>  <div class="container">
+    <h2>Checkout</h2>
+    <form id="checkoutForm">
+      <label>Full Name</label>
+      <input type="text" id="name" required><label>Phone Number</label>
+  <input type="tel" id="phone" required>
+
+  <label>Delivery Address</label>
+  <textarea id="address" required></textarea>
+
+  <label>Email <small>(optional)</small></label>
+  <input type="email" id="email">
+
+  <div class="summary" id="orderSummary">
+    <h3>Order Summary</h3>
+    <div id="items"></div>
+    <div>Subtotal: ₦<span id="subtotal">0</span></div>
+    <div>Tax (4.5%): ₦<span id="tax">0</span></div>
+    <div>Delivery Fee: ₦<span id="delivery">0</span></div>
+    <div><strong>Grand Total: ₦<span id="grandTotal">0</span></strong></div>
+  </div>
+
+  <div class="payment-section">
+    <label>Payment Method</label>
+    <select id="payment">
+      <option value="cod">Cash on Delivery</option>
+      <option value="transfer">Bank Transfer</option>
+    </select>
+
+    <div class="bank-details" id="bankDetails">
+      <p><strong>Bank Name:</strong> XYZ Bank</p>
+      <p><strong>Account Name:</strong> Zeenah Clothique</p>
+      <p><strong>Account Number:</strong> 1234567890</p>
+      <p>Please transfer ₦<span id="transferAmount">0</span> and upload your receipt below:</p>
+    </div>
+
+    <div id="receipt-upload">
+      <label>Upload Transfer Receipt</label>
+      <input type="file">
+    </div>
+  </div>
+
+  <button class="btn" type="submit">Place Order</button>
+</form>
+
+<div class="fade-in hidden" id="codMessage">
+  <p>Your order has been received. Expect a call within 5 minutes.</p>
+  <div id="countdown"></div>
+  <button id="call-again-btn" class="btn hidden">Request Call Again</button>
+</div>
+
+  </div>  <script>
+    const cartData = JSON.parse(localStorage.getItem('cartItems')) || [];
+    const itemsDiv = document.getElementById('items');
+    const subtotalEl = document.getElementById('subtotal');
+    const taxEl = document.getElementById('tax');
+    const deliveryEl = document.getElementById('delivery');
+    const grandTotalEl = document.getElementById('grandTotal');
+    const transferAmount = document.getElementById('transferAmount');
+
+    let subtotal = 0;
+    cartData.forEach(item => {
+      const total = item.price * item.quantity;
+      subtotal += total;
+      const div = document.createElement('div');
+      div.innerHTML = `✔ ${item.name} (${item.size}, ${item.color}) x ${item.quantity} = ₦${total}`;
+      itemsDiv.appendChild(div);
+    });
+
+    const tax = subtotal * 0.045;
+    let delivery = 0;
+    if (subtotal < 5000) delivery = 3000;
+    else if (subtotal <= 10000) delivery = Math.floor(Math.random() * (5000 - 4500 + 1)) + 4500;
+    else if (subtotal <= 30000) delivery = Math.floor(Math.random() * (8000 - 5000 + 1)) + 5000;
+    else delivery = Math.floor(Math.random() * (10000 - 8000 + 1)) + 8000;
+
+    const grandTotal = subtotal + tax + delivery;
+
+    subtotalEl.textContent = subtotal.toFixed(2);
+    taxEl.textContent = tax.toFixed(2);
+    deliveryEl.textContent = delivery.toFixed(2);
+    grandTotalEl.textContent = grandTotal.toFixed(2);
+    transferAmount.textContent = grandTotal.toFixed(2);
+
+    const paymentSelect = document.getElementById('payment');
+    const bankDetails = document.getElementById('bankDetails');
+    const receiptUpload = document.getElementById('receipt-upload');
+
+    paymentSelect.addEventListener('change', () => {
+      const isTransfer = paymentSelect.value === 'transfer';
+      bankDetails.style.display = isTransfer ? 'block' : 'none';
+      receiptUpload.style.display = isTransfer ? 'block' : 'none';
+    });
+
+    document.getElementById('checkoutForm').onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const email = document.getElementById('email').value;
+      const payment = document.getElementById('payment').value;
+
+      let message = `NEW ORDER FROM ZEENAH CLOTHIQUE\n\n`;
+      message += `Name: ${name}\nPhone: ${phone}\nAddress: ${address}\nEmail: ${email || 'N/A'}\n\n`;
+      message += `Items:\n`;
+      cartData.forEach(item => {
+        message += `- ${item.name} (${item.size}, ${item.color}) x ${item.quantity} = ₦${item.price * item.quantity}\n`;
+      });
+      message += `\nSubtotal: ₦${subtotal.toFixed(2)}\nTax: ₦${tax.toFixed(2)}\nDelivery: ₦${delivery.toFixed(2)}\nGRAND TOTAL: ₦${grandTotal.toFixed(2)}\n\n`;
+      message += `Payment Method: ${payment === 'cod' ? 'Cash on Delivery' : 'Bank Transfer'}`;
+
+      const encoded = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/2348134580704?text=${encoded}`;
+      window.open(whatsappUrl, '_blank');
+
+      if (payment === 'cod') {
+        document.getElementById('checkoutForm').classList.add('hidden');
+        const msg = document.getElementById('codMessage');
+        msg.classList.remove('hidden');
+        startCountdown();
+      } else {
+        alert("Thank you! Please upload your receipt.");
+      }
+    };
+
+    function startCountdown() {
+      let timeLeft = 300;
+      const countdown = document.getElementById('countdown');
+      const callBtn = document.getElementById('call-again-btn');
+      const interval = setInterval(() => {
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        countdown.textContent = `⏳ Time remaining: ${mins}m ${secs}s`;
+        timeLeft--;
+        if (timeLeft < 0) {
+          clearInterval(interval);
+          countdown.textContent = "";
+          callBtn.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    document.getElementById('call-again-btn').onclick = () => {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const message = `CALL REQUEST 🔁\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nCustomer has requested a call back for a Cash on Delivery order.`;
+      const encoded = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/2348134580704?text=${encoded}`;
+      window.open(whatsappUrl, '_blank');
+    };
+  </script></body>
+</html>
