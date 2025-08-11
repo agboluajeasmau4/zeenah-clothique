@@ -75,6 +75,118 @@
       padding: 15px;
       margin-top: 40px;
     }
+    /* this is for news letter pop-up*/
+
+/* Overlay background */
+.popup-overlay {
+  display: none; 
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Popup box */
+.popup-box {
+  background: #fff;
+  padding: 25px;
+  width: 320px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: popup-fade 0.3s ease-in-out;
+}
+
+/* Animation */
+@keyframes popup-fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+.close-btn:hover {
+  color: #000;
+}
+
+/* Inputs and button */
+.popup-box input {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.popup-box button {
+  padding: 10px;
+  width: 95%;
+  background: navy;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.popup-box button:hover {
+  background: #001f4d;
+}
+
+/* Thank-you message style */
+.thank-you {
+  font-size: 1.1em;
+  color: navy;
+  font-weight: bold;
+  margin: 20px 0;
+}
+/*this is for profile*/
+.profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-icon {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+}
+
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+.profile-dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
   </style>
 </head>
 <body>
@@ -85,6 +197,10 @@
       <a href="order.html">Order</a>
       <a href="cart.html">Cart</a>
       <a href="checkout.html">Checkout</a>
+      
+  
+</nav>
+
     </nav>
   </header>  <div class="slider">
     <div class="slides">
@@ -102,5 +218,93 @@
    <footer>
     &copy; 2025 Zeenah Clothique. All rights reserved.
   </footer>
+
+  <!--this is for news letter pop-up-->
+ <!-- Newsletter Popup -->
+<div id="newsletter-popup" class="popup-overlay">
+  <div class="popup-box">
+    <span id="popup-close" class="close-btn">&times;</span>
+    <div id="popup-content">
+      <h2>Subscribe to Our Newsletter</h2>
+      <p id="popup-message">Get updates on our latest products and news.</p>
+      <form id="newsletter-form" action="https://formspree.io/f/xgvzrbnr" method="POST">
+        <input type="email" name="email" id="popup-email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+ // Show popup only once if not subscribed
+window.addEventListener('load', () => {
+  if (!localStorage.getItem("newsletterSubscribed") && !localStorage.getItem("newsletterPopupShown")) {
+    setTimeout(() => {
+      document.getElementById("newsletter-popup").style.display = "flex";
+      localStorage.setItem("newsletterPopupShown", "true");
+    }, 2000);
+  }
+});
+
+// Close popup
+document.getElementById("popup-close").onclick = () => {
+  document.getElementById("newsletter-popup").style.display = "none";
+};
+
+// Handle form submit to Formspree
+document.getElementById("newsletter-form").addEventListener("submit", function(event) {
+  event.preventDefault();
+  let form = this;
+  let formData = new FormData(form);
+
+  fetch(form.action, {
+    method: "POST",
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+      // Show thank-you message in popup
+      document.getElementById("popup-content").innerHTML = `
+        <div class="thank-you">
+          ✅ Thank you for subscribing!
+        </div>
+        <p>You'll start receiving our latest updates soon.</p>
+      `;
+      localStorage.setItem("newsletterSubscribed", "true");
+      setTimeout(() => {
+        document.getElementById("newsletter-popup").style.display = "none";
+      }, 3000); // Auto-close after 3 seconds
+    } else {
+      document.getElementById("popup-message").innerText = "❌ Subscription failed. Please try again.";
+    }
+  })
+  .catch(() => {
+    document.getElementById("popup-message").innerText = "❌ Network error. Please try again.";
+  });
+});
+
+// this is for profile
+
+// Get elements
+const profileIcon = document.getElementById("profile-icon");
+const profileDropdown = document.getElementById("profile-dropdown");
+
+// Toggle dropdown visibility
+profileIcon.addEventListener("click", function () {
+  profileDropdown.classList.toggle("show");
+});
+
+// Optional: Close dropdown if clicking outside
+window.addEventListener("click", function (e) {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.classList.remove("show");
+  }
+});
+
+
+
+  </script>
 </body>
 </html>
